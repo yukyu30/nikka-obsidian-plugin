@@ -1,0 +1,10 @@
+{
+  "id": "nikka-sync",
+  "name": "Nikka Diary Sync",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Sync diaries from nikka.yukyu.net to your Obsidian vault",
+  "author": "yukyu30",
+  "authorUrl": "https://yukyu.net",
+  "isDesktopOnly": false
+}
