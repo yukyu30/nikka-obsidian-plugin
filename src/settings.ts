@@ -1,6 +1,7 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
 import type NikkaSyncPlugin from "./main";
 import { DEFAULT_SETTINGS } from "./types";
+import { TemplateEditModal } from "./template-modal";
 
 export class NikkaSettingTab extends PluginSettingTab {
   plugin: NikkaSyncPlugin;
@@ -92,22 +93,21 @@ export class NikkaSettingTab extends PluginSettingTab {
       );
 
     containerEl.createEl("h3", { text: "テンプレート" });
-    containerEl.createEl("p", {
-      text: "利用可能な変数: {{title}}, {{content}}, {{date}}, {{tags}}, {{tags:list}}, {{created_at}}, {{updated_at}}",
-      cls: "setting-item-description",
-    });
 
     new Setting(containerEl)
       .setName("ファイル内容テンプレート")
       .setDesc("日記ファイルの内容テンプレート")
-      .addTextArea((text) =>
-        text
-          .setPlaceholder(DEFAULT_SETTINGS.template)
-          .setValue(this.plugin.settings.template)
-          .onChange(async (value) => {
-            this.plugin.settings.template = value || DEFAULT_SETTINGS.template;
-            await this.plugin.saveSettings();
-          })
+      .addButton((button) =>
+        button.setButtonText("編集").onClick(() => {
+          new TemplateEditModal(
+            this.app,
+            this.plugin.settings.template,
+            async (newTemplate) => {
+              this.plugin.settings.template = newTemplate || DEFAULT_SETTINGS.template;
+              await this.plugin.saveSettings();
+            }
+          ).open();
+        })
       );
   }
 }

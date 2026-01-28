@@ -10,6 +10,11 @@ export default class NikkaSyncPlugin extends Plugin {
   async onload() {
     await this.loadSettings();
 
+    // リボンに同期ボタンを追加
+    this.addRibbonIcon("refresh-cw", "Nikka: 日記を同期", () => {
+      this.syncDiaries();
+    });
+
     this.addCommand({
       id: "sync-diaries",
       name: "日記を同期",
