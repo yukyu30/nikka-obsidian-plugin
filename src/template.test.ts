@@ -6,10 +6,9 @@ const sampleDiary: Diary = {
   id: "1",
   title: "今日の日記",
   content: "今日は良い天気でした。",
-  date: "2024-01-15",
   tags: ["日常", "天気"],
-  created_at: "2024-01-15T10:00:00Z",
-  updated_at: "2024-01-15T12:00:00Z",
+  createdAt: "2024-01-15T10:00:00Z",
+  updatedAt: "2024-01-15T12:00:00Z",
 };
 
 describe("renderTemplate", () => {
@@ -25,7 +24,7 @@ describe("renderTemplate", () => {
     expect(result).toBe("今日は良い天気でした。");
   });
 
-  it("{{date}}を日付に置換できる", () => {
+  it("{{date}}をcreatedAtから抽出した日付に置換できる", () => {
     const template = "日付: {{date}}";
     const result = renderTemplate(template, sampleDiary);
     expect(result).toBe("日付: 2024-01-15");

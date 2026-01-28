@@ -2,10 +2,11 @@ export interface Diary {
   id: string;
   title: string;
   content: string;
-  date: string;
   tags?: string[];
-  created_at: string;
-  updated_at: string;
+  score?: number | null;
+  score_reason?: string | null;
+  createdAt: string;
+  updatedAt?: string;
 }
 
 export interface NikkaSettings {

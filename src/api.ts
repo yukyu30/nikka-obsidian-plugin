@@ -50,7 +50,13 @@ export class NikkaApi {
       throw new Error(`APIエラー: ${response.status}`);
     }
 
-    const data = response.json as DiariesResponse;
-    return data.diaries;
+    const json = response.json;
+
+    // レスポンス構造: { data: [...], pagination: {...} }
+    if (json && Array.isArray(json.data)) {
+      return json.data;
+    }
+
+    return [];
   }
 }
